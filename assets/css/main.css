@@ -536,10 +536,11 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
+  
   width: 100%;
   min-height: 100vh;
   position: relative;
-  padding: 80px 0;
+  padding: 100px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -554,8 +555,9 @@ section,
   object-fit: cover;
   z-index: 1;
 /* zedeteha ena w badel 100 -> 90*/
-  /*inset: 5%;*/
+  /*inset: 5%;
   object-position: center center; /* NEW */
+
 }
 
   
@@ -605,22 +607,33 @@ section,
 .hero .social-links a:hover {
   color: var(--accent-color);
 }
-
 @media (max-width: 768px) {
   .hero {
-    min-height: auto; /* Lets the container size naturally based on aspect ratio */
+    display: block; /* avoids flex side-by-side overflow with .container */
+    position: relative;
+    min-height: auto;
     height: auto;
     padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .hero img {
-    position: relative; /* Takes image out of absolute positioning to retain full width */
-    inset: auto;
+    position: static; /* simpler than relative + inset: auto */
+    display: block;
     width: 100%;
-    height: auto; /* Keeps the full image aspect ratio intact */
-    object-fit: contain;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
     object-position: center center;
   }
+
+  .hero .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .hero h2 {
     font-size: 32px;
   }
@@ -629,6 +642,7 @@ section,
     font-size: 20px;
   }
 }
+
 
 .hero.no-background {
   background: transparent;
